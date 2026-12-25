@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'chat_room.dart';
 void main() => runApp(const ChatVerseApp());
 
 const bg = Color(0xFF0B0A16);
@@ -160,6 +160,7 @@ class InfoTile extends StatelessWidget {
   const InfoTile({super.key, required this.icon, required this.title, required this.detail, this.trailing});
   @override
   Widget build(BuildContext context) => Card(color: panel, margin: const EdgeInsets.only(bottom: 10), child: ListTile(
+        onTap: () => openRoom(context, title),
     leading: CircleAvatar(backgroundColor: purple.withOpacity(.2), child: Icon(icon, color: blue)),
     title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
     subtitle: Text(detail, maxLines: 1, overflow: TextOverflow.ellipsis),
